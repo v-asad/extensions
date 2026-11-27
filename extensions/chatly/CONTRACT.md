@@ -457,3 +457,4 @@ dashboards read `?prompt=` once, fill the prompt box and remove it from the URL.
 
 - 2026-11-27: The "app decides" dashboards in §2.3 have routes in the app and on the web, so use them: `explainer-video` → `/agent/explainer-video`, `resume` → `/agent/ai-resume-maker`, `contract` → `/agent/contract`, `trip` → `/agent/trip`, `ads` → `/agent/ai-ads`. Reason: the extension's web fallback opens these routes, so both sides should agree.
 - 2026-11-27: The web fallback base URL is `https://chatlyai.app` (production web app; `chatly.ai` only redirects there), and the download link is `https://chatlyai.app/download-app`. Reason: link straight to the real host instead of through a redirect.
+- 2026-11-27: `projects[].chatCount` is removed from `index.json`; project entries carry only `id`, `title` and `updatedAt`. Reason: no Chatly API returns a per-project chat count, and counting the loaded recents would be wrong, so the app would only ever have written `0`.
