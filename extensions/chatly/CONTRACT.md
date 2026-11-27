@@ -452,3 +452,7 @@ export const answer = z.object({
 When the desktop app isn't installed, launchers open `https://chatly.ai<dashboard>?prompt=<text>`
 (dashboards from §2.3; `/agent/chat` for `new` and features with no dashboard). Web
 dashboards read `?prompt=` once, fill the prompt box and remove it from the URL.
+
+## Changes
+
+- 2026-11-27: The "app decides" dashboards in §2.3 have routes in the app and on the web, so use them: `explainer-video` → `/agent/explainer-video`, `resume` → `/agent/ai-resume-maker`, `contract` → `/agent/contract`, `trip` → `/agent/trip`, `ads` → `/agent/ai-ads`. Reason: the extension's web fallback opens these routes, so both sides should agree.
