@@ -1,13 +1,13 @@
 # Chatly
 
-Start anything in [Chatly](https://chatly.ai) from Raycast: ask a question, turn selected text into slides, generate an image or a video, run deep research, find a past chat and keep an eye on long agent runs.
+Start anything in [Chatly](https://chatlyai.app) from Raycast: ask a question, turn selected text into slides, generate an image or a video, run deep research, find a past chat and keep an eye on long agent runs.
 
 ## Requirements
 
 - The **Chatly desktop app** for macOS or Windows, signed in. The extension never talks to Chatly's servers: it hands every request to the app, which runs it with your plan and limits.
 - No Raycast Pro needed.
 
-Without the desktop app, the extension opens [chatly.ai](https://chatly.ai) instead (turn off **Web Fallback** in the preferences to disable that).
+Without the desktop app, the extension opens [Chatly on the web](https://chatlyai.app) instead (turn off **Web Fallback** in the preferences to disable that).
 
 ## Setup
 
@@ -53,7 +53,7 @@ Use **Create Quicklink** on a preset, a chat or a project to give it its own nam
 - **Default Mode**: Flash, Thinking, Pro, Ultra, or Chatly's own default.
 - **When Starting a Chat**: send immediately, or only fill the prompt box. Every form has an action for the other choice.
 - **Windows**: open chats in a new Chatly window.
-- **Web Fallback**: use chatly.ai when the app isn't installed.
+- **Web Fallback**: use Chatly on the web when the app isn't installed.
 - **Chatly Data Folder**: only for custom installs.
 
 ## For Chatly developers

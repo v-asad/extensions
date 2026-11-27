@@ -105,7 +105,7 @@ describe("planRequest", () => {
       { action: RequestAction.CREATE, feature: Feature.IMAGE, prompt: "a cat", submit: true },
       env({ installed: false }),
     );
-    assert.equal(plan.kind === "web" && plan.url, "https://chatly.ai/agent/image?prompt=a%20cat");
+    assert.equal(plan.kind === "web" && plan.url, "https://chatlyai.app/agent/image?prompt=a%20cat");
     assert.equal(
       planRequest({ action: RequestAction.NEW, prompt: "hi", submit: true }, env({ installed: false, webFallback: false }))
         .kind,

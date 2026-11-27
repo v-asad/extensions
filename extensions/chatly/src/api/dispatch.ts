@@ -76,7 +76,7 @@ export const showNotInstalledToast = async () => {
     title: "Chatly isn't installed",
     message: "Install the Chatly desktop app, or turn on Web Fallback in the extension preferences.",
     primaryAction: { title: "Download Chatly", onAction: () => open(DOWNLOAD_URL) },
-    secondaryAction: { title: "Open chatly.ai", onAction: () => open(WEB_APP_URL) },
+    secondaryAction: { title: "Open Chatly on the Web", onAction: () => open(WEB_APP_URL) },
   });
 };
 
@@ -141,7 +141,7 @@ export const openInChatly = async ({
   }
   if (getPreferences().webFallback) {
     await open(`${WEB_APP_URL}${webPath}`);
-    await showHUD("Opened chatly.ai");
+    await showHUD("Opened Chatly on the web");
     return;
   }
   await showNotInstalledToast();

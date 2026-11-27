@@ -67,9 +67,9 @@ const MESSAGES = {
   sendOff: "Opened in Chatly. Turn on “Let other apps send messages” to send right away",
   longCopied: "Opened in Chatly. The full text is on your clipboard (too long for a link)",
   filesOpened: "Files opened in Chatly. Your prompt is on the clipboard, paste it in the chat",
-  web: "Opened chatly.ai",
-  webCopied: "Opened chatly.ai. The full text is on your clipboard",
-  webFiles: "Opened chatly.ai. Attach your files there; your prompt is on the clipboard",
+  web: "Opened Chatly on the web",
+  webCopied: "Opened Chatly on the web. The full text is on your clipboard",
+  webFiles: "Opened Chatly on the web. Attach your files there; your prompt is on the clipboard",
 };
 
 /**

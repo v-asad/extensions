@@ -84,5 +84,5 @@ export const buildStatusMarkdown = (input: StatusInput) => {
   const capabilities = buildCapabilityList(input.index)
     .map((item) => `- ${item.ok ? "✅" : "▫️"} ${item.title}`)
     .join("\n");
-  return `# Chatly Status\n\n${checks}\n\n## Features this Chatly version supports\n\n${capabilities}\n\nCommands that need a missing feature fall back to a new chat, Quick Ask or chatly.ai.\n\nData folder: \`${input.integrationsFolder}\``;
+  return `# Chatly Status\n\n${checks}\n\n## Features this Chatly version supports\n\n${capabilities}\n\nCommands that need a missing feature fall back to a new chat, Quick Ask or Chatly on the web.\n\nData folder: \`${input.integrationsFolder}\``;
 };

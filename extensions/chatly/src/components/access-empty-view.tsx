@@ -12,7 +12,7 @@ interface AccessEmptyViewProps {
   accessState: AccessState;
   /** Plural noun for what the view lists, e.g. "chats". */
   noun: string;
-  /** Page on chatly.ai and in the app that shows the same items. */
+  /** Page on the web app and in the desktop app that shows the same items. */
   webPath: string;
   variant?: "list" | "grid";
 }

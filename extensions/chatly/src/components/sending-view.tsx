@@ -10,7 +10,7 @@ import {
 
 const NOT_INSTALLED_MARKDOWN = `## Chatly isn't installed
 
-This command needs the Chatly desktop app for macOS or Windows. Install it, or turn on **Web Fallback** in the extension preferences to use chatly.ai instead.`;
+This command needs the Chatly desktop app for macOS or Windows. Install it, or turn on **Web Fallback** in the extension preferences to use Chatly on the web instead.`;
 
 /** Shown while a fast-path request (arguments or fallback text) is handed to Chatly; Raycast closes on success. */
 export const SendingView = ({ run }: { run: () => Promise<boolean> }) => {

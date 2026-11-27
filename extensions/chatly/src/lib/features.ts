@@ -1,7 +1,7 @@
 import { Feature, IndexOption, IntegrationIndex, Mode } from "./contract";
 
-export const WEB_APP_URL = "https://chatly.ai";
-export const DOWNLOAD_URL = "https://chatly.ai";
+export const WEB_APP_URL = "https://chatlyai.app";
+export const DOWNLOAD_URL = "https://chatlyai.app/download-app";
 export const DEFAULT_DASHBOARD = "/agent/chat";
 
 export enum OptionKey {
@@ -32,7 +32,7 @@ export interface FeatureInfo {
   title: string;
   /** Lead used when the app can't start the feature directly and the agent chat gets a prompt instead. */
   lead: string;
-  /** The feature's dashboard route, the same in the desktop app and on chatly.ai. */
+  /** The feature's dashboard route, the same in the desktop app and on the web app. */
   dashboard: string;
   promptTitle: string;
   promptPlaceholder: string;

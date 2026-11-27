@@ -1212,7 +1212,7 @@
       "name": "webFallback",
       "type": "checkbox",
       "title": "Web Fallback",
-      "label": "Use chatly.ai when the desktop app isn't installed",
+      "label": "Use Chatly on the web when the desktop app isn't installed",
       "description": "Open the Chatly web app in your browser when the desktop app isn't installed.",
       "required": false,
       "default": true
