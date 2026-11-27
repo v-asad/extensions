@@ -26,6 +26,8 @@ export interface FeatureOptionField {
   choices: OptionChoice[];
   /** Options sent as integers in links (`count`, `duration`). */
   isNumeric: boolean;
+  /** Explains when the app applies the option. */
+  info?: string;
 }
 
 export interface FeatureInfo {
@@ -195,21 +197,28 @@ export const MODE_TITLES: Record<Mode, string> = {
   [Mode.ULTRA]: "Ultra",
 };
 
+/** Modes offered before the app shares its list; Chatly no longer offers Thinking. */
+const FALLBACK_MODES = [Mode.FLASH, Mode.PRO, Mode.ULTRA];
+
 const choices = (items: [string, string][]): OptionChoice[] => items.map(([value, title]) => ({ value, title }));
 
 const ASPECT_RATIOS = choices([
   ["1:1", "Square 1:1"],
   ["16:9", "Landscape 16:9"],
   ["9:16", "Portrait 9:16"],
-  ["4:3", "Standard 4:3"],
+  ["4:3", "Landscape 4:3"],
   ["3:4", "Portrait 3:4"],
 ]);
 const VIDEO_ASPECT_RATIOS = ASPECT_RATIOS.slice(0, 3);
-const SLIDE_COUNTS = [5, 8, 10, 12, 15, 20];
+const SLIDE_COUNTS = [3, 5, 8, 10, 12];
+
+const toSlideCountChoices = (counts: number[]) =>
+  counts.map((count) => ({ value: String(count), title: `${count} slides` }));
 
 /**
- * Built-in option lists, used until the app's index provides its own. They must match the
- * dropdown arguments in package.json; values the app no longer offers are dropped by the app.
+ * Built-in option lists, used only while the app's index has no option lists yet (its very first
+ * launch). Values must be ones the app accepts and must match the dropdown arguments in package.json.
+ * Model ids depend on Chatly's config, so models have no built-in list.
  */
 const DEFAULT_OPTIONS: Partial<Record<Feature, Partial<Record<OptionKey, OptionChoice[]>>>> = {
   [Feature.IMAGE]: { [OptionKey.ASPECT_RATIO]: ASPECT_RATIOS },
@@ -222,55 +231,29 @@ const DEFAULT_OPTIONS: Partial<Record<Feature, Partial<Record<OptionKey, OptionC
   },
   [Feature.MUSIC]: {
     [OptionKey.STYLE]: choices([
-      ["pop", "Pop"],
-      ["lo-fi", "Lo-Fi"],
-      ["cinematic", "Cinematic"],
-      ["rock", "Rock"],
-      ["hip-hop", "Hip-Hop"],
-      ["ambient", "Ambient"],
-    ]),
-    [OptionKey.DURATION]: choices([
-      ["30", "30 seconds"],
-      ["60", "1 minute"],
-      ["120", "2 minutes"],
+      ["upbeat-pop", "Upbeat Pop"],
+      ["cinematic-ambient", "Cinematic Ambient"],
+      ["relaxing-ambient", "Relaxing Ambient"],
+      ["dark-cinematic", "Dark Cinematic"],
+      ["emotional-piano", "Emotional Piano"],
+      ["high-energy-house", "High-Energy House"],
     ]),
   },
   [Feature.DOCS]: {
     [OptionKey.DOC_TYPE]: choices([
-      ["report", "Report"],
-      ["proposal", "Proposal"],
-      ["essay", "Essay"],
-      ["letter", "Letter"],
-      ["blog-post", "Blog Post"],
+      ["markdown", "Plain"],
+      ["canvas", "Studio"],
     ]),
   },
-  [Feature.SLIDES]: {
-    [OptionKey.COUNT]: SLIDE_COUNTS.map((count) => ({ value: String(count), title: `${count} slides` })),
-    [OptionKey.STYLE]: choices([
-      ["clean", "Clean"],
-      ["bold", "Bold"],
-      ["data-heavy", "Data Heavy"],
-      ["minimal", "Minimal"],
-    ]),
-  },
-  [Feature.GRAPHS]: {
-    [OptionKey.CHART_TYPE]: choices([
-      ["bar", "Bar"],
-      ["line", "Line"],
-      ["pie", "Pie"],
-      ["area", "Area"],
-      ["scatter", "Scatter"],
-    ]),
-  },
+  [Feature.SLIDES]: { [OptionKey.COUNT]: toSlideCountChoices(SLIDE_COUNTS) },
   [Feature.RESEARCH]: {
     [OptionKey.DEPTH]: choices([
-      ["quick", "Quick"],
       ["standard", "Standard"],
       ["deep", "Deep"],
+      ["ultradeep", "Ultra Deep"],
     ]),
   },
   [Feature.EXPLAINER_VIDEO]: { [OptionKey.ASPECT_RATIO]: VIDEO_ASPECT_RATIOS },
-  [Feature.ADS]: { [OptionKey.ASPECT_RATIO]: ASPECT_RATIOS },
 };
 
 const OPTION_TITLES: Record<OptionKey, string> = {
@@ -282,6 +265,14 @@ const OPTION_TITLES: Record<OptionKey, string> = {
   [OptionKey.DOC_TYPE]: "Type",
   [OptionKey.CHART_TYPE]: "Chart Type",
   [OptionKey.DEPTH]: "Depth",
+};
+
+/** Shown under options the app applies only in some cases. */
+const OPTION_INFO: Partial<Record<Feature, Partial<Record<OptionKey, string>>>> = {
+  [Feature.MUSIC]: {
+    [OptionKey.DURATION]:
+      "Used only when the music model picked in Chatly supports a length. The default, Auto, doesn't.",
+  },
 };
 
 const NUMERIC_KEYS = new Set<OptionKey>([OptionKey.COUNT, OptionKey.DURATION]);
@@ -302,63 +293,72 @@ export const formatSeconds = (seconds: number) => {
   return rest === 0 ? minuteLabel : `${minuteLabel} ${rest} seconds`;
 };
 
-const getIndexChoices = (
-  feature: Feature,
-  key: OptionKey,
-  index: IntegrationIndex | null,
-): OptionChoice[] | undefined => {
-  const options = index?.options;
-  if (!options) return undefined;
+type IndexOptionLists = Omit<IntegrationIndex["options"], "modes">;
+
+/** The app's option lists, or null while it has shared none yet (on its very first launch it may share only modes). */
+export const getIndexOptionLists = (index: IntegrationIndex | null): IndexOptionLists | null => {
+  if (!index) return null;
+  const { image, video, music, docs, slides, graphs, research, explainerVideo, ads } = index.options;
+  const lists: IndexOptionLists = { image, video, music, docs, slides, graphs, research, explainerVideo, ads };
+  return Object.values(lists).some((list) => list !== undefined) ? lists : null;
+};
+
+const getSlideCounts = (maxCount: number | undefined) =>
+  maxCount ? toSlideCountChoices([...SLIDE_COUNTS.filter((count) => count < maxCount), maxCount]) : undefined;
+
+/** The app's list for one option of a feature; undefined when the app doesn't offer that option. */
+const getIndexChoices = (feature: Feature, key: OptionKey, lists: IndexOptionLists): OptionChoice[] | undefined => {
   switch (feature) {
     case Feature.IMAGE:
-      if (key === OptionKey.MODEL) return fromIndexOptions(options.image?.models);
-      if (key === OptionKey.ASPECT_RATIO) return fromIndexOptions(options.image?.aspectRatios);
+      if (key === OptionKey.MODEL) return fromIndexOptions(lists.image?.models);
+      if (key === OptionKey.ASPECT_RATIO) return fromIndexOptions(lists.image?.aspectRatios);
       return undefined;
     case Feature.VIDEO:
-      if (key === OptionKey.MODEL) return fromIndexOptions(options.video?.models);
-      if (key === OptionKey.ASPECT_RATIO) return fromIndexOptions(options.video?.aspectRatios);
-      if (key === OptionKey.DURATION) return fromSeconds(options.video?.durations);
+      if (key === OptionKey.MODEL) return fromIndexOptions(lists.video?.models);
+      if (key === OptionKey.ASPECT_RATIO) return fromIndexOptions(lists.video?.aspectRatios);
+      if (key === OptionKey.DURATION) return fromSeconds(lists.video?.durations);
       return undefined;
     case Feature.MUSIC:
-      if (key === OptionKey.STYLE) return fromIndexOptions(options.music?.styles);
-      if (key === OptionKey.DURATION) return fromSeconds(options.music?.durations);
+      if (key === OptionKey.STYLE) return fromIndexOptions(lists.music?.styles);
+      if (key === OptionKey.DURATION) return fromSeconds(lists.music?.durations);
       return undefined;
     case Feature.DOCS:
-      return key === OptionKey.DOC_TYPE ? fromIndexOptions(options.docs?.docTypes) : undefined;
-    case Feature.SLIDES: {
-      if (key === OptionKey.STYLE) return fromIndexOptions(options.slides?.styles);
-      const maxCount = options.slides?.maxCount;
-      if (key === OptionKey.COUNT && maxCount) {
-        const counts = SLIDE_COUNTS.filter((count) => count <= maxCount);
-        return counts.map((count) => ({ value: String(count), title: `${count} slides` }));
-      }
+      return key === OptionKey.DOC_TYPE ? fromIndexOptions(lists.docs?.docTypes) : undefined;
+    case Feature.SLIDES:
+      if (key === OptionKey.STYLE) return fromIndexOptions(lists.slides?.styles);
+      if (key === OptionKey.COUNT) return getSlideCounts(lists.slides?.maxCount);
       return undefined;
-    }
     case Feature.GRAPHS:
-      return key === OptionKey.CHART_TYPE ? fromIndexOptions(options.graphs?.chartTypes) : undefined;
+      return key === OptionKey.CHART_TYPE ? fromIndexOptions(lists.graphs?.chartTypes) : undefined;
     case Feature.RESEARCH:
-      return key === OptionKey.DEPTH ? fromIndexOptions(options.research?.depths) : undefined;
+      return key === OptionKey.DEPTH ? fromIndexOptions(lists.research?.depths) : undefined;
     case Feature.EXPLAINER_VIDEO:
-      return key === OptionKey.ASPECT_RATIO ? fromIndexOptions(options.explainerVideo?.aspectRatios) : undefined;
+      return key === OptionKey.ASPECT_RATIO ? fromIndexOptions(lists.explainerVideo?.aspectRatios) : undefined;
     case Feature.ADS:
-      return key === OptionKey.ASPECT_RATIO ? fromIndexOptions(options.ads?.aspectRatios) : undefined;
+      return key === OptionKey.ASPECT_RATIO ? fromIndexOptions(lists.ads?.aspectRatios) : undefined;
     default:
       return undefined;
   }
 };
 
-/** Form fields for a feature: the app's current lists when it shares them, otherwise the built-in ones. */
-export const getFeatureOptionFields = (feature: Feature, index: IntegrationIndex | null): FeatureOptionField[] =>
-  FEATURES[feature].optionKeys.flatMap((key) => {
-    const list = getIndexChoices(feature, key, index) ?? DEFAULT_OPTIONS[feature]?.[key];
+/**
+ * Form fields for a feature. Once the app shares option lists, only the options it lists get a
+ * picker; before that, the built-in lists stand in.
+ */
+export const getFeatureOptionFields = (feature: Feature, index: IntegrationIndex | null): FeatureOptionField[] => {
+  const lists = getIndexOptionLists(index);
+  return FEATURES[feature].optionKeys.flatMap((key) => {
+    const list = lists ? getIndexChoices(feature, key, lists) : DEFAULT_OPTIONS[feature]?.[key];
     if (!list || list.length === 0) return [];
-    return [{ key, title: OPTION_TITLES[key], choices: list, isNumeric: NUMERIC_KEYS.has(key) }];
+    const info = OPTION_INFO[feature]?.[key];
+    return [{ key, title: OPTION_TITLES[key], choices: list, isNumeric: NUMERIC_KEYS.has(key), info }];
   });
+};
 
 export const getModeChoices = (index: IntegrationIndex | null): OptionChoice[] => {
   const fromIndex = index?.options.modes?.filter((option) => (Object.values(Mode) as string[]).includes(option.id));
   if (fromIndex && fromIndex.length > 0) return fromIndex.map((option) => ({ value: option.id, title: option.title }));
-  return Object.values(Mode).map((mode) => ({ value: mode, title: MODE_TITLES[mode] }));
+  return FALLBACK_MODES.map((mode) => ({ value: mode, title: MODE_TITLES[mode] }));
 };
 
 /**

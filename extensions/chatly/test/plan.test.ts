@@ -107,8 +107,10 @@ describe("planRequest", () => {
     );
     assert.equal(plan.kind === "web" && plan.url, "https://chatlyai.app/agent/image?prompt=a%20cat");
     assert.equal(
-      planRequest({ action: RequestAction.NEW, prompt: "hi", submit: true }, env({ installed: false, webFallback: false }))
-        .kind,
+      planRequest(
+        { action: RequestAction.NEW, prompt: "hi", submit: true },
+        env({ installed: false, webFallback: false }),
+      ).kind,
       "not-installed",
     );
   });

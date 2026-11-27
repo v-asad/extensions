@@ -20,13 +20,13 @@ Without the desktop app, the extension opens [Chatly on the web](https://chatlya
 
 ## Commands
 
-| Group | Commands |
-| --- | --- |
-| Ask | Ask Chatly, Ask Chatly Inline, Quick Ask, Ask About Selection, Ask About Clipboard, Ask About Files |
+| Group  | Commands                                                                                                                                                                                                                           |
+| ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Ask    | Ask Chatly, Ask Chatly Inline, Quick Ask, Ask About Selection, Ask About Clipboard, Ask About Files                                                                                                                                |
 | Create | Create Slides, Generate Image, Generate Video, Write Doc, Build Sheet, Deep Research, Build Site, Make Music, Create Explainer Video, Create Chart, New Whiteboard, Create Resume, Draft Contract, Plan Trip, Create Ad, Run Skill |
-| Find | Search Chats, Browse Artifacts, Search Projects, Search Prompt Library, Open Chatly Page |
-| Follow | Show Runs, Menu Bar Runs (macOS), Copy Last Answer, Paste Last Answer |
-| Set up | Manage Prompt Presets, Check Chatly Status |
+| Find   | Search Chats, Browse Artifacts, Search Projects, Search Prompt Library, Open Chatly Page                                                                                                                                           |
+| Follow | Show Runs, Menu Bar Runs (macOS), Copy Last Answer, Paste Last Answer                                                                                                                                                              |
+| Set up | Manage Prompt Presets, Check Chatly Status                                                                                                                                                                                         |
 
 Create commands take a prompt and options as arguments. Run one without a prompt to get a form with every option, including file attachments. Options such as models and aspect ratios come from your Chatly app, so they stay current.
 
@@ -50,7 +50,7 @@ Use **Create Quicklink** on a preset, a chat or a project to give it its own nam
 
 ## Preferences
 
-- **Default Mode**: Flash, Thinking, Pro, Ultra, or Chatly's own default.
+- **Default Mode**: Flash, Pro, Ultra, or Chatly's own default.
 - **When Starting a Chat**: send immediately, or only fill the prompt box. Every form has an action for the other choice.
 - **Windows**: open chats in a new Chatly window.
 - **Web Fallback**: use Chatly on the web when the app isn't installed.

@@ -53,10 +53,6 @@
               "value": "flash"
             },
             {
-              "title": "Thinking",
-              "value": "thinking"
-            },
-            {
               "title": "Pro",
               "value": "pro"
             },
@@ -95,10 +91,6 @@
             {
               "title": "Flash",
               "value": "flash"
-            },
-            {
-              "title": "Thinking",
-              "value": "thinking"
             },
             {
               "title": "Pro",
@@ -295,6 +287,10 @@
           "required": false,
           "data": [
             {
+              "title": "3 Slides",
+              "value": "3"
+            },
+            {
               "title": "5 Slides",
               "value": "5"
             },
@@ -309,38 +305,6 @@
             {
               "title": "12 Slides",
               "value": "12"
-            },
-            {
-              "title": "15 Slides",
-              "value": "15"
-            },
-            {
-              "title": "20 Slides",
-              "value": "20"
-            }
-          ]
-        },
-        {
-          "name": "style",
-          "type": "dropdown",
-          "placeholder": "Style",
-          "required": false,
-          "data": [
-            {
-              "title": "Clean",
-              "value": "clean"
-            },
-            {
-              "title": "Bold",
-              "value": "bold"
-            },
-            {
-              "title": "Data Heavy",
-              "value": "data-heavy"
-            },
-            {
-              "title": "Minimal",
-              "value": "minimal"
             }
           ]
         }
@@ -483,24 +447,12 @@
           "required": false,
           "data": [
             {
-              "title": "Report",
-              "value": "report"
+              "title": "Plain",
+              "value": "markdown"
             },
             {
-              "title": "Proposal",
-              "value": "proposal"
-            },
-            {
-              "title": "Essay",
-              "value": "essay"
-            },
-            {
-              "title": "Letter",
-              "value": "letter"
-            },
-            {
-              "title": "Blog Post",
-              "value": "blog-post"
+              "title": "Studio",
+              "value": "canvas"
             }
           ]
         }
@@ -556,16 +508,16 @@
           "required": false,
           "data": [
             {
-              "title": "Quick",
-              "value": "quick"
-            },
-            {
               "title": "Standard",
               "value": "standard"
             },
             {
               "title": "Deep",
               "value": "deep"
+            },
+            {
+              "title": "Ultra Deep",
+              "value": "ultradeep"
             }
           ]
         }
@@ -620,48 +572,28 @@
           "required": false,
           "data": [
             {
-              "title": "Pop",
-              "value": "pop"
+              "title": "Upbeat Pop",
+              "value": "upbeat-pop"
             },
             {
-              "title": "Lo-Fi",
-              "value": "lo-fi"
+              "title": "Cinematic Ambient",
+              "value": "cinematic-ambient"
             },
             {
-              "title": "Cinematic",
-              "value": "cinematic"
+              "title": "Relaxing Ambient",
+              "value": "relaxing-ambient"
             },
             {
-              "title": "Rock",
-              "value": "rock"
+              "title": "Dark Cinematic",
+              "value": "dark-cinematic"
             },
             {
-              "title": "Hip-Hop",
-              "value": "hip-hop"
+              "title": "Emotional Piano",
+              "value": "emotional-piano"
             },
             {
-              "title": "Ambient",
-              "value": "ambient"
-            }
-          ]
-        },
-        {
-          "name": "duration",
-          "type": "dropdown",
-          "placeholder": "Length",
-          "required": false,
-          "data": [
-            {
-              "title": "30 Seconds",
-              "value": "30"
-            },
-            {
-              "title": "1 Minute",
-              "value": "60"
-            },
-            {
-              "title": "2 Minutes",
-              "value": "120"
+              "title": "High-Energy House",
+              "value": "high-energy-house"
             }
           ]
         }
@@ -729,34 +661,6 @@
           "type": "text",
           "placeholder": "Data or description",
           "required": false
-        },
-        {
-          "name": "chartType",
-          "type": "dropdown",
-          "placeholder": "Chart Type",
-          "required": false,
-          "data": [
-            {
-              "title": "Bar",
-              "value": "bar"
-            },
-            {
-              "title": "Line",
-              "value": "line"
-            },
-            {
-              "title": "Pie",
-              "value": "pie"
-            },
-            {
-              "title": "Area",
-              "value": "area"
-            },
-            {
-              "title": "Scatter",
-              "value": "scatter"
-            }
-          ]
         }
       ]
     },
@@ -868,34 +772,6 @@
           "type": "text",
           "placeholder": "Product and message",
           "required": false
-        },
-        {
-          "name": "aspectRatio",
-          "type": "dropdown",
-          "placeholder": "Format",
-          "required": false,
-          "data": [
-            {
-              "title": "Square 1:1",
-              "value": "1:1"
-            },
-            {
-              "title": "Landscape 16:9",
-              "value": "16:9"
-            },
-            {
-              "title": "Portrait 9:16",
-              "value": "9:16"
-            },
-            {
-              "title": "Standard 4:3",
-              "value": "4:3"
-            },
-            {
-              "title": "Portrait 3:4",
-              "value": "3:4"
-            }
-          ]
         }
       ]
     },
@@ -1166,10 +1042,6 @@
         {
           "title": "Flash",
           "value": "flash"
-        },
-        {
-          "title": "Thinking",
-          "value": "thinking"
         },
         {
           "title": "Pro",

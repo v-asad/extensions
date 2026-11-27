@@ -139,6 +139,7 @@ export const ChatlyForm = ({
           key={field.key}
           id={field.key}
           title={field.title}
+          info={field.info}
           defaultValue={asString(initialValues[field.key]) ?? ""}
         >
           <Form.Dropdown.Item value="" title="Chatly's Default" />

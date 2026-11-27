@@ -29,12 +29,16 @@ describe("presets", () => {
       { id: "2", title: "Ask", prompt: "Explain {argument}", target: Feature.SLIDES },
       { canCreate: false, submit: false },
     );
-    assert.ok(fallback.startsWith("chatly://new?prompt=Create%20a%20slide%20presentation%3A%20Explain%20{argument name=\"Input\"}"));
+    assert.ok(
+      fallback.startsWith(
+        'chatly://new?prompt=Create%20a%20slide%20presentation%3A%20Explain%20{argument name="Input"}',
+      ),
+    );
   });
 });
 
 describe("features", () => {
-  it("uses the app's option lists over the defaults", () => {
+  it("falls back to built-in lists and normalizes options", () => {
     const fields = getFeatureOptionFields(Feature.IMAGE, null);
     assert.equal(fields[0]?.key, OptionKey.ASPECT_RATIO);
     const { options, labels } = normalizeOptions(Feature.SLIDES, { count: "10", style: "", model: "x" }, []);
