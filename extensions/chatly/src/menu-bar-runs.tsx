@@ -2,9 +2,8 @@ import { Color, Icon, launchCommand, LaunchType, MenuBarExtra, open, openCommand
 import { useChatly } from "./hooks/use-chatly";
 import { AccessState } from "./lib/access";
 import { IndexRun } from "./lib/contract";
-import { formatDuration } from "./lib/format";
 import { buildChatLink, buildOpenLink } from "./lib/links";
-import { groupRuns } from "./lib/runs";
+import { describeRunTiming, groupRuns } from "./lib/runs";
 import { RUN_STATUS_ICONS } from "./components/icons";
 
 const MAX_FINISHED = 5;
@@ -12,7 +11,7 @@ const MAX_FINISHED = 5;
 const RunMenuItem = ({ run }: { run: IndexRun }) => (
   <MenuBarExtra.Item
     title={run.title || "Untitled run"}
-    subtitle={formatDuration(run.startedAt, run.finishedAt)}
+    subtitle={describeRunTiming(run).text}
     icon={RUN_STATUS_ICONS[run.status]}
     onAction={() => open(buildChatLink(run.chatId))}
   />

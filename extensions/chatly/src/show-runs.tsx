@@ -7,15 +7,13 @@ import { SHORTCUTS } from "./components/shortcuts";
 import { useChatly } from "./hooks/use-chatly";
 import { AccessState } from "./lib/access";
 import { IndexRun } from "./lib/contract";
-import { formatDuration, formatRelative } from "./lib/format";
 import { getFeatureTitle } from "./lib/labels";
 import { buildChatLink } from "./lib/links";
-import { groupRuns, RUN_STATUS_TITLES } from "./lib/runs";
+import { describeRunTiming, groupRuns, RUN_STATUS_TITLES } from "./lib/runs";
 
 const RunItem = ({ run, onRefresh }: { run: IndexRun; onRefresh: () => void }) => {
   const preferences = getPreferences();
-  const elapsed = formatDuration(run.startedAt, run.finishedAt);
-  const when = run.finishedAt ? formatRelative(run.finishedAt) : `started ${formatRelative(run.startedAt)}`;
+  const timing = describeRunTiming(run);
   return (
     <List.Item
       title={run.title || "Untitled run"}
@@ -23,7 +21,7 @@ const RunItem = ({ run, onRefresh }: { run: IndexRun; onRefresh: () => void }) =
       icon={RUN_STATUS_ICONS[run.status]}
       accessories={[
         { tag: { value: RUN_STATUS_TITLES[run.status], color: Color.SecondaryText } },
-        { text: elapsed, icon: Icon.Clock, tooltip: when },
+        { text: timing.text, icon: Icon.Clock, tooltip: timing.tooltip },
       ]}
       actions={
         <ActionPanel>

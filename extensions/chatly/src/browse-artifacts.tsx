@@ -40,7 +40,7 @@ export default function Command() {
       columns={4}
       aspectRatio="4/3"
       fit={Grid.Fit.Fill}
-      searchBarPlaceholder="Search artifacts"
+      searchBarPlaceholder="Search recent artifacts"
       searchBarAccessory={
         <Grid.Dropdown tooltip="Filter by Type" storeValue onChange={setType}>
           <Grid.Dropdown.Item value={ALL} title="All Types" />
@@ -103,6 +103,12 @@ export default function Command() {
                   name: artifact.title || "Chatly artifact",
                 }}
                 shortcut={SHORTCUTS.createQuicklink}
+              />
+              <Action
+                title="Show All Artifacts in Chatly"
+                icon={Icon.AppWindowGrid3x3}
+                shortcut={SHORTCUTS.openPage}
+                onAction={() => open(buildOpenLink("/artifacts"))}
               />
               <Action title="Refresh" icon={Icon.ArrowClockwise} shortcut={SHORTCUTS.refresh} onAction={revalidate} />
               <CheckStatusAction />

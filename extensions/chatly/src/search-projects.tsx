@@ -31,7 +31,6 @@ export default function Command() {
             title={project.title || "Untitled project"}
             icon={Icon.Folder}
             accessories={[
-              { text: `${project.chatCount} chat${project.chatCount === 1 ? "" : "s"}` },
               { text: formatRelative(project.updatedAt), tooltip: new Date(project.updatedAt).toLocaleString() },
             ]}
             actions={

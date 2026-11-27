@@ -137,7 +137,6 @@ const artifactSchema = z.object({
 const projectSchema = z.object({
   id: uuid,
   title: z.string().max(200),
-  chatCount: z.number().int().nonnegative().catch(0),
   updatedAt: isoDate,
 });
 
